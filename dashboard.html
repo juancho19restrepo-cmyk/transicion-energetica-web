@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Transición Energética</title>
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Dashboard: Producción y Consumo</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="energia.html">Energía</a> |
+      <a href="datos.html">Datos</a> |
+      <a href="calculadora.html">Calculadora</a> |
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Gráficas</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:20px;">
+        <div style="flex:1 1 45%; min-width:300px;">
+          <h3>Producción por fuente (Barras)</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+        <div style="flex:1 1 45%; min-width:300px;">
+          <h3>Participación (Torta)</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div style="flex:1 1 100%; min-width:300px; margin-top:20px;">
+          <h3>Tendencia capacidad instalada (Líneas)</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+        <div style="flex:1 1 100%; min-width:300px; margin-top:20px;">
+          <h3>Renovables vs Convencional (Área)</h3>
+          <canvas id="areaChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Autor: Tu nombre</p></footer>
+
+  <!-- Librerías -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard-charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Datos - Transición Energética</title>
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Datos: Renewable Energy 1965–2022</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="energia.html">Energía</a> |
+      <a href="datos.html">Datos</a> |
+      <a href="calculadora.html">Calculadora</a> |
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Visualización tabular</h2>
+      <p id="info">Cargando datos...</p>
+      <div style="overflow:auto; max-width:100%;">
+        <table id="tabla" border="1" cellpadding="6" style="border-collapse:collapse; width:100%;">
+          <thead id="tabla-head"></thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Autor: Tu nombre</p>
+  </footer>
+
+  <!-- Librería PapaParse -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Cargar CSV y mostrar tabla
+    (async function(){
+      try {
+        const data = await loadCSV();
+        if(!data || data.length === 0) {
+          document.getElementById('info').innerText = 'No se encontraron datos en el CSV.';
+          return;
+        }
+        document.getElementById('info').innerText = 'Filas: ' + data.length;
+
+        // encabezados (usar los keys del primer objeto)
+        const headers = Object.keys(data[0]);
+        const thead = document.getElementById('tabla-head');
+        const headTr = document.createElement('tr');
+        headers.forEach(h => {
+          const th = document.createElement('th');
+          th.innerText = h;
+          headTr.appendChild(th);
+        });
+        thead.appendChild(headTr);
+
+        // cuerpo: mostrar hasta 50 filas para no sobrecargar
+        const tbody = document.getElementById('tabla-body');
+        data.slice(0,50).forEach(row => {
+          const tr = document.createElement('tr');
+          headers.forEach(h => {
+            const td = document.createElement('td');
+            td.innerText = (row[h] === undefined || row[h] === null) ? '' : row[h];
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('info').innerText = 'Error cargando CSV: ' + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora % Renovable</title>
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Calculadora: estimar % de energía renovable</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="energia.html">Energía</a> |
+      <a href="datos.html">Datos</a> |
+      <a href="calculadora.html">Calculadora</a> |
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Estimación rápida</h2>
+      <p>Ingrese el consumo eléctrico total (kWh) de su hogar o comunidad. El sistema estimará la proporción renovable usando el conjunto de datos (último año disponible).</p>
+
+      <form id="calc-form">
+        <label for="consumo">Consumo total (kWh):</label><br>
+        <input id="consumo" type="number" min="0" step="0.1" required style="width:200px;"><br><br>
+
+        <label for="pais">(Opcional) País - deja en blanco para usar global:</label><br>
+        <input id="pais" type="text" placeholder="Ej: Colombia" style="width:200px;"><br><br>
+
+        <button type="submit">Calcular</button>
+      </form>
+
+      <div id="resultado" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <footer><p>Autor: Tu nombre</p></footer>
+
+  <!-- PapaParse + main.js -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/calculadora.js"></script>
+</body>
+</html>
